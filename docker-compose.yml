@@ -1,0 +1,14 @@
+version: '3'
+
+services:
+  account_service:
+    build: ./account_service
+    ports:
+      - "5014:5000"
+
+  transaction_service:
+    build: ./transaction_service
+    ports:
+      - "6014:5001"
+    depends_on:
+      - account_service
