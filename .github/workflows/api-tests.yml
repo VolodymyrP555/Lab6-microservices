@@ -1,0 +1,21 @@
+name: API Tests
+
+on:
+  push:
+    branches: [ "main", "feature/microservices" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Start containers
+      run: docker-compose up -d --build
+
+    - name: Wait for services
+      run: sleep 10
+
+    - name: Test Account Service
+      run: curl http://localhost:5014/account/14
